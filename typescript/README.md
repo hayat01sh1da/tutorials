@@ -1,7 +1,7 @@
 ## 1. Environment
 
 - WSL (Ubuntu 25.10)
-- Node v26.13.1
+- Node v26.14.0
 - pnpm 12.23.0
 
 ## 2. Reference
