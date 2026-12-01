@@ -1,4 +1,4 @@
-FROM node:26.13.1 AS node
+FROM node:26.14.0 AS node
 FROM ruby:4.0.10
 
 # Install Packages
