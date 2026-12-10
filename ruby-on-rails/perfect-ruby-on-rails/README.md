@@ -1,6 +1,6 @@
 ## 1. Environment
 
-- Node v26.14.0
+- Node v26.15.0
 - pnpm 12.28.0
 
 ## 2. Reference
