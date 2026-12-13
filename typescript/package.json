@@ -17,7 +17,7 @@
   },
   "homepage": "https://github.com/hayat01sh1da/tutorials/typescript#readme",
   "dependencies": {
-    "@babel/core": "^7.29.17",
+    "@babel/core": "^7.29.19",
     "@babel/plugin-transform-modules-commonjs": "^7.29.17",
     "@babel/preset-env": "^7.29.17",
     "@types/node": "^25.9.13",

@@ -17,7 +17,7 @@
   },
   "homepage": "https://github.com/hayat01sh1da/tutorials/javascript#readme",
   "dependencies": {
-    "@babel/core": "^7.29.17",
+    "@babel/core": "^7.29.19",
     "@babel/preset-env": "^7.29.17",
     "babel-jest": "^30.5.2",
     "jest": "^30.5.2",
