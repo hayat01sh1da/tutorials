@@ -41,9 +41,8 @@ module ActionDispatch
     def cookies: () -> untyped
   end
 
+  # `driven_by` is declared by the RBS collection (actionpack/8.1).
   class SystemTestCase < ::ActiveSupport::TestCase
-    def self.driven_by: (*untyped) ?{ (untyped option) -> void } -> void
-
     # Capybara DSL
     def visit: (*untyped) -> untyped
 
@@ -322,11 +321,6 @@ class Object
   def seconds: () -> untyped
 
   def weeks: () -> untyped
-end
-
-# OmniAuth is configured in SignInHelper but ships no RBS in the collection.
-module OmniAuth
-  def self.config: () -> untyped
 end
 
 # ---------------------------------------------------------------------------
