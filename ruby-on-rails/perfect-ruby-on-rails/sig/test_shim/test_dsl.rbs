@@ -283,6 +283,10 @@ class Object
 
   def fill_in: (*untyped) -> untyped
 
+  # Shadows the private `Kernel#select` (`IO.select`), which would otherwise
+  # receive Capybara's `select value, from: field` calls.
+  def select: (*untyped) -> untyped
+
   def choose: (*untyped) -> untyped
 
   def check: (*untyped) -> untyped

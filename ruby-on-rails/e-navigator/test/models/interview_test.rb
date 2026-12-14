@@ -109,7 +109,7 @@ class InterviewTest < ActiveSupport::TestCase
 
   # Edge cases
   test 'should handle datetime exactly at current time' do
-    @interview.datetime = DateTime.now
+    @interview.datetime = Time.current
     # Should be invalid as it's not greater than current time
     assert_not @interview.valid?
   end
