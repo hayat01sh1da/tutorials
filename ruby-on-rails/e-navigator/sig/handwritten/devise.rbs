@@ -1,32 +1,20 @@
 # Hand-written shim for the Devise surface the gem collection does NOT cover.
 #
-# The RBS collection (devise/4.9) already declares the six Devise controller
+# The RBS collection (devise/5.0) already declares the six Devise controller
 # classes as `Devise::*Controller < ::DeviseController` plus a bare top-level
-# `class DeviseController` stub and the model mix-in modules. Redeclaring the
-# controllers here would clash with that (RBS::SuperclassMismatchError), so
-# this shim only adds what the collection omits:
+# `class DeviseController` stub, the model mix-in modules, `Devise.mappings`,
+# `Devise::Mapping`, `Devise::ParameterSanitizer`, and the controller helpers
+# (`devise_controller?`, `devise_parameter_sanitizer`, ...). Redeclaring any of
+# those here clashes with the collection (RBS::SuperclassMismatchError,
+# RBS::DuplicatedMethodDefinition), so this shim only adds what it omits:
 #
-#   * the parameter sanitizer,
-#   * the controller helpers Devise mixes into every controller at runtime via
-#     `ActiveSupport.on_load(:action_controller)`, and
+#   * the per-scope helpers Devise generates for the `:user` mapping at runtime
+#     (`authenticate_user!`, `user_signed_in?`, `current_user`), and
 #   * the Action Controller ancestry of `DeviseController` (the collection
 #     leaves the stub bare), so the app's `Users::*Controller` subclasses
 #     resolve Action Controller methods.
 
 module Devise
-  # `Devise.mappings` (used by ApplicationHelper) and the `Devise::Mapping`
-  # value it returns are not modelled by the collection.
-  def self.mappings: () -> ::Hash[::Symbol, ::Devise::Mapping]
-
-  class Mapping
-  end
-
-  class ParameterSanitizer
-    def permit: (untyped name, *untyped, **untyped) -> untyped
-
-    def sanitize: (untyped name) -> untyped
-  end
-
   module Controllers
     module Helpers
       def authenticate_user!: (*untyped) -> void
@@ -36,10 +24,6 @@ module Devise
       def current_user: () -> untyped
 
       def signed_in?: (?untyped scope) -> bool
-
-      def devise_controller?: () -> bool
-
-      def devise_parameter_sanitizer: () -> ::Devise::ParameterSanitizer
 
       def sign_in: (*untyped) -> void
 

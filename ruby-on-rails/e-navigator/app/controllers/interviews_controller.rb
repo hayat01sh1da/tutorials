@@ -62,7 +62,7 @@ class InterviewsController < ApplicationController
 
   # POST /users/:user_id/interviews/:id/approve
   def approve
-    if @interview.datetime < DateTime.now
+    if @interview.datetime < Time.current
       flash[:notice] = I18n.t('interviews.flash.past_datetime_rejected')
     else
       finalize_approval

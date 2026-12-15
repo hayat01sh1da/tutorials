@@ -37,30 +37,10 @@ module Shoulda
   end
 end
 
-module DatabaseCleaner
-  def self.clean_with: (*untyped) -> untyped
-
-  def self.strategy=: (untyped) -> untyped
-
-  def self.cleaning: () ?{ () -> void } -> untyped
-
-  def self.start: () -> untyped
-
-  def self.clean: () -> untyped
-end
-
-# Faker surface referenced by the factories.
+# `DatabaseCleaner` and `Faker::Lorem` / `Faker::Name` are declared by the RBS
+# collection (database_cleaner-core/2.1, faker/3.4.2). Only the Faker surface
+# the collection omits is added here.
 module Faker
-  class Lorem
-    def self.word: () -> ::String
-
-    def self.sentence: (*untyped) -> ::String
-  end
-
-  class Name
-    def self.name: () -> ::String
-  end
-
   class Number
     def self.number: (*untyped) -> ::Integer
   end
