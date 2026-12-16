@@ -16,7 +16,7 @@
   "homepage": "https://github.com/hayat01sh1da/tutorials/vuejs#readme",
   "license": "MIT",
   "devDependencies": {
-    "@babel/core": "^8.1.7",
+    "@babel/core": "^8.1.8",
     "@babel/preset-env": "^8.1.5",
     "@vue/test-utils": "^2.6.0",
     "babel-jest": "^30.5.2",
