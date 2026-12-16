@@ -98,7 +98,7 @@ gems:
     remote: https://github.com/ruby/gem_rbs_collection.git
     repo_dir: gems
 - name: anonymous_loader
-  version: 0.1.5
+  version: 0.1.6
   source:
     type: rubygems
 - name: base64
@@ -254,7 +254,7 @@ gems:
     remote: https://github.com/ruby/gem_rbs_collection.git
     repo_dir: gems
 - name: hashie
-  version: '5.0'
+  version: '6.0'
   source:
     type: git
     name: ruby/gem_rbs_collection
@@ -714,7 +714,7 @@ gems:
   source:
     type: stdlib
 - name: version_gem
-  version: 1.1.17
+  version: 1.1.18
   source:
     type: rubygems
 - name: web-console
