@@ -462,7 +462,7 @@ gems:
   source:
     type: rubygems
 - name: omniauth-oauth2
-  version: 1.10.1
+  version: 1.10.2
   source:
     type: rubygems
 - name: openssl
