@@ -24,7 +24,7 @@ gem 'bootsnap', '~> 1.27.0', require: false
 # gem 'rack-cors'
 
 # JSON web tokens
-gem 'jwt', '~> 3.4.0'
+gem 'jwt', '~> 3.5.0'
 
 # Active model serializers
 gem 'active_model_serializers', '~> 0.10.16'

@@ -103,7 +103,7 @@ GEM
       database_cleaner-core (~> 2.0)
     database_cleaner-core (2.1.0)
     date (3.7.1)
-    debug (1.13.0)
+    debug (1.13.1)
       irb (~> 1.17)
       reline (>= 0.3.8)
     diff-lcs (1.6.2)
@@ -136,7 +136,7 @@ GEM
       reline (>= 0.4.2)
     json (3.3.1)
     jsonapi-renderer (0.2.2)
-    jwt (3.4.0)
+    jwt (3.5.0)
       base64
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -360,7 +360,7 @@ DEPENDENCIES
   dotenv-rails (~> 3.2.0)
   factory_bot_rails (~> 6.5.1)
   faker (~> 3.8.0)
-  jwt (~> 3.4.0)
+  jwt (~> 3.5.0)
   mysql2 (~> 0.5.7)
   net-smtp (~> 0.5.2)
   observer (~> 0.1.2)
@@ -413,7 +413,7 @@ CHECKSUMS
   database_cleaner-active_record (2.2.2) sha256=88296b9f3088c31f7c0d4fcec10f68e4b71c96698043916de59b04debec10388
   database_cleaner-core (2.1.0) sha256=b2875266d9b26b716e8b669c883e01c5250839f6f2ec56422b5e79aa97fb6927
   date (3.7.1) sha256=43ee12d968755d823e88b146f226e4d82895988d213aeb3bba7b2583b5e9ded7
-  debug (1.13.0) sha256=98b684cc1fd2c85e7f3dbd24e298f9b293a0290a7c912c93ec2af7e6ce592e82
+  debug (1.13.1) sha256=b76782b58c9d715c71df98c9b27a94d5151d3a4e2c7ce933e6b2a8718a0461a9
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   dotenv (3.2.0) sha256=e375b83121ea7ca4ce20f214740076129ab8514cd81378161f11c03853fe619d
   dotenv-rails (3.2.0) sha256=657e25554ba622ffc95d8c4f1670286510f47f2edda9f68293c3f661b303beab
@@ -432,7 +432,7 @@ CHECKSUMS
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   json (3.3.1) sha256=004ae4a1c1b110632839e176f9307b9fba95852ec92b27fbfe897e09db94ba04
   jsonapi-renderer (0.2.2) sha256=b5c44b033d61b4abdb6500fa4ab84807ca0b36ea0e59e47a2c3ca7095a6e447b
-  jwt (3.4.0) sha256=e1a3211c224b2b7927c5ef8c7324721b03c45681fdbeb9fd0ce37543b777ab66
+  jwt (3.5.0) sha256=ae3eee40256437d0109098107a46c97e7593a39c0f54a2a2dae7eec172eea6ef
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   listen (3.10.1) sha256=4c3f32855657f348747da4dd2372ff3790d90a6b1d3e4f21a3706adb2d04783c
