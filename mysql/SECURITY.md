@@ -8,7 +8,7 @@
 | Component         | Version(s) / Tooling        | Notes                                                                     |
 | ----------------- | --------------------------- | ------------------------------------------------------------------------- |
 | OS baseline       | WSL (Ubuntu 25.10)          | Shared environment across tracks.                                         |
-| Container runtime | Docker 29.2.1               | Required for building the image.                                          |
+| Container runtime | Docker 29.10.2              | Required for building the image.                                          |
 | Database image    | `mysql/mysql-server:8.0.32` | Pulled via `docker-compose.yml`; includes sample schema from `setup.sql`. |
 | Client tooling    | `docker-compose`, MySQL CLI | Use `docker-compose exec db mysql -u root` for local testing.             |
 
