@@ -2748,8 +2748,8 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.6.1:
-    resolution: {integrity: sha512-Y8aY6rCY5PVtk+OPDvsxeyA4nqVFMi/QvTGcjZZFRolbLa0KO4VpSnSF/Ioi3Ew4JjLUXhCYNiStIZYgyOmFSQ==}
+  lru-cache@11.6.3:
+    resolution: {integrity: sha512-bRx0MIfLd1NVOLmgnbTRw81pAj6UkXquFg2M3n6e2f8Bsw2C3Woh0gNMIgYdeZ8pbiPCEGAMBC1iy1FOjVLosg==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
@@ -2778,8 +2778,8 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
-  minimatch@11.0.18:
-    resolution: {integrity: sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==}
+  minimatch@11.0.19:
+    resolution: {integrity: sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -5633,7 +5633,7 @@ snapshots:
 
   glob@14.0.9:
     dependencies:
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -6291,7 +6291,7 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.6.1: {}
+  lru-cache@11.6.3: {}
 
   lru-cache@5.1.1:
     dependencies:
@@ -6311,7 +6311,7 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  minimatch@11.0.18:
+  minimatch@11.0.19:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.9
       brace-expansion: 5.1.6
@@ -6450,7 +6450,7 @@ snapshots:
 
   path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.6.1
+      lru-cache: 11.6.3
       minipass: 7.1.3
 
   picocolors@1.1.1: {}
@@ -6810,7 +6810,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.6
       glob: 14.0.9
-      minimatch: 11.0.18
+      minimatch: 11.0.19
 
   tinyglobby@0.2.17:
     dependencies:
