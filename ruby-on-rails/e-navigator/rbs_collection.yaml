@@ -23,3 +23,10 @@ gems:
   # stops pulling the deprecated `stdlib/benchmark/0` RBS and emitting the warning.
   - name: benchmark
     ignore: true
+  # gem_rbs_collection's enum_help RBS declares `EnumHelp::SimpleForm::*`
+  # subclasses of `::SimpleForm::Inputs::*`. This app does not use simple_form,
+  # so those superclasses never resolve and `steep check` fails with
+  # RBS::UnknownTypeName. enum_help's `*_i18n` helpers are only called from ERB
+  # views, which Steep does not check, so its signatures are not needed.
+  - name: enum_help
+    ignore: true

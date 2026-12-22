@@ -201,14 +201,6 @@ gems:
     revision: 1f276d7ca6cead020e16c93eb0f03072455f53bb
     remote: https://github.com/ruby/gem_rbs_collection.git
     repo_dir: gems
-- name: enum_help
-  version: 0.0.20
-  source:
-    type: git
-    name: ruby/gem_rbs_collection
-    revision: 1f276d7ca6cead020e16c93eb0f03072455f53bb
-    remote: https://github.com/ruby/gem_rbs_collection.git
-    repo_dir: gems
 - name: erb
   version: '0'
   source:
