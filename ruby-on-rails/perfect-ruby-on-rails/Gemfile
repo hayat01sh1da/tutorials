@@ -54,7 +54,7 @@ gem 'ransack', '~> 4.4.4'
 
 gem 'rexml', '~> 3.5.2'
 
-gem 'nokogiri', '~> 1.19.7'
+gem 'nokogiri', '~> 1.19.8'
 
 gem 'net-smtp', '~> 0.5.2'
 
