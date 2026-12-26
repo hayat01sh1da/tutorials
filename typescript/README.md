@@ -2,7 +2,7 @@
 
 - WSL (Ubuntu 25.10)
 - Node v26.15.1
-- pnpm 12.30.1
+- pnpm 12.31.0
 
 ## 2. Reference
 
