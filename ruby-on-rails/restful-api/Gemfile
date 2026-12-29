@@ -24,7 +24,7 @@ gem 'bootsnap', '~> 1.27.1', require: false
 # gem 'rack-cors'
 
 # JSON web tokens
-gem 'jwt', '~> 3.5.0'
+gem 'jwt', '~> 3.6.0'
 
 # Active model serializers
 gem 'active_model_serializers', '~> 0.10.16'
@@ -69,7 +69,7 @@ group :development do
   # Typechecking
   gem 'rbs-inline', '~> 0.14.0', require: false
   gem 'rbs_rails', '~> 0.13.1', require: false
-  gem 'steep', '~> 2.2.0', require: false
+  gem 'steep', '~> 2.2.1', require: false
 end
 
 group :test do
