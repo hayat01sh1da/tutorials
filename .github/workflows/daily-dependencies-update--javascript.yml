@@ -109,10 +109,10 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           sign-commits: true
-          branch: hayat01sh1da/daily/update-pnpm-package-dependencies
+          branch: ${{ github.repository_owner }}/daily/update-pnpm-package-dependencies
           delete-branch: true
           commit-message: "[Daily][JavaScript] Update pnpm Package Dependencies at ${{ env.TIMESTAMP }}"
           title: "[Daily][JavaScript] Update pnpm Package Dependencies"
           body-path: ${{ runner.temp }}/pr_body.md
-          reviewers: hayat01sh1da
-          assignees: hayat01sh1da
+          reviewers: ${{ github.repository_owner }}
+          assignees: ${{ github.repository_owner }}
