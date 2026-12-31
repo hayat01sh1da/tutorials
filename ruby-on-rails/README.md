@@ -2,8 +2,8 @@
 
 - Rails 8.1.4.1
 - Ruby 4.1.0
-- Gemfile 4.1.0.beta1
-- Bundler 4.1.0.beta1
+- Gemfile 4.1.4
+- Bundler 4.1.4
 - Docker 29.10.2
 
 ## 2. READMEs
