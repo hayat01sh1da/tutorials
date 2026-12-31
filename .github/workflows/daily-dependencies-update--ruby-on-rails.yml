@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Update Gem Dependencies in ruby-on-rails/e-navigator
         id: e-navigator
-        uses: hayat01sh1da/runtime-and-dependency-bump-action@v0.1.0
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
           language: ruby
           command: packages
@@ -30,7 +30,7 @@ jobs:
           label: Ruby on Rails
       - name: Update Gem Dependencies in ruby-on-rails/perfect-ruby-on-rails
         id: perfect-ruby-on-rails
-        uses: hayat01sh1da/runtime-and-dependency-bump-action@v0.1.0
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
           language: ruby
           command: packages
@@ -38,7 +38,7 @@ jobs:
           label: Ruby on Rails
       - name: Update Gem Dependencies in ruby-on-rails/restful-api
         id: restful-api
-        uses: hayat01sh1da/runtime-and-dependency-bump-action@v0.1.0
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
           language: ruby
           command: packages
