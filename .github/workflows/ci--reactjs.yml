@@ -8,6 +8,7 @@ on:
     branches:
       - master
     paths:
+      - .github/actions/setup-nodejs/action.yml
       - .github/workflows/ci--reactjs.yml
       - .node-version
       - reactjs/babel.config.json
@@ -20,6 +21,7 @@ on:
       - reactjs/**/*.jsx
   pull_request:
     paths:
+      - .github/actions/setup-nodejs/action.yml
       - .github/workflows/ci--reactjs.yml
       - .node-version
       - reactjs/babel.config.json
@@ -48,6 +50,7 @@ jobs:
         with:
           filters: |
             reactjs:
+              - .github/actions/setup-nodejs/action.yml
               - .github/workflows/ci--reactjs.yml
               - .node-version
               - reactjs/babel.config.json

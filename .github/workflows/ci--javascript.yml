@@ -8,6 +8,7 @@ on:
     branches:
       - master
     paths:
+      - .github/actions/setup-nodejs/action.yml
       - .github/workflows/ci--javascript.yml
       - .node-version
       - javascript/package.json
@@ -16,6 +17,7 @@ on:
       - javascript/**/*.js
   pull_request:
     paths:
+      - .github/actions/setup-nodejs/action.yml
       - .github/workflows/ci--javascript.yml
       - .node-version
       - javascript/package.json
@@ -40,6 +42,7 @@ jobs:
         with:
           filters: |
             javascript:
+              - .github/actions/setup-nodejs/action.yml
               - .github/workflows/ci--javascript.yml
               - .node-version
               - javascript/package.json
