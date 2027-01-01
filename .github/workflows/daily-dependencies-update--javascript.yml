@@ -1,7 +1,7 @@
-# This workflow updates pnpm package dependencies every day in every
-# application that contains JavaScript (including Ruby on Rails applications
-# with a package.json) in parallel and opens a pull request when any
-# dependency changes are detected.
+# This workflow updates npm package dependencies every day in every application
+# that contains JavaScript (including Ruby on Rails applications with a
+# package.json) and opens a pull request when any dependency changes are detected
+# (see https://github.com/hayat01sh1da/runtime-and-dependency-bump-action).
 
 name: Daily Dependencies Update - JavaScript
 
@@ -16,92 +16,76 @@ permissions:
   pull-requests: write
 
 jobs:
-  update_pnpm_package_dependencies:
-    timeout-minutes: 30
+  update_npm_package_dependencies:
+    timeout-minutes: 60
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        app:
-          - javascript
-          - typescript
-          - reactjs
-          - vuejs
-          - ruby-on-rails/perfect-ruby-on-rails
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-nodejs
+      - name: Update npm Package Dependencies in javascript
+        id: javascript
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
-          working-directory: ${{ matrix.app }}
-      - name: Update pnpm Package Dependencies in ${{ matrix.app }}
-        working-directory: ${{ matrix.app }}
-        run: |
-          corepack use pnpm@latest
-          pnpm approve-builds
-          pnpm update
-      - name: Export Dependency Changes
-        run: git diff > "${{ runner.temp }}/${{ strategy.job-index }}.patch"
-      - uses: actions/upload-artifact@v7
+          language: nodejs
+          command: packages
+          directory: javascript
+          label: JavaScript
+      - name: Update npm Package Dependencies in typescript
+        id: typescript
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
-          name: pnpm-dependency-changes-${{ strategy.job-index }}
-          path: ${{ runner.temp }}/${{ strategy.job-index }}.patch
-
-  create_pull_request:
-    timeout-minutes: 10
-    runs-on: ubuntu-latest
-    needs: update_pnpm_package_dependencies
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+          language: nodejs
+          command: packages
+          directory: typescript
+          label: JavaScript
+      - name: Update npm Package Dependencies in reactjs
+        id: reactjs
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
-          pattern: pnpm-dependency-changes-*
-          merge-multiple: true
-          path: ${{ runner.temp }}/patches
-      - name: Apply Dependency Changes
-        run: |
-          shopt -s nullglob
-          for patch in "${{ runner.temp }}"/patches/*.patch; do
-            if [ -s "$patch" ]; then git apply "$patch"; fi
-          done
+          language: nodejs
+          command: packages
+          directory: reactjs
+          label: JavaScript
+      - name: Update npm Package Dependencies in vuejs
+        id: vuejs
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
+        with:
+          language: nodejs
+          command: packages
+          directory: vuejs
+          label: JavaScript
+      - name: Update npm Package Dependencies in ruby-on-rails/perfect-ruby-on-rails
+        id: perfect-ruby-on-rails
+        uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
+        with:
+          language: nodejs
+          command: packages
+          directory: ruby-on-rails/perfect-ruby-on-rails
+          label: JavaScript
+      # The applications share one pull request, so their descriptions are joined.
       - name: Generate Pull Request Description
         env:
           BODY_PATH: ${{ runner.temp }}/pr_body.md
-          GH_TOKEN: ${{ github.token }}
+          JAVASCRIPT: ${{ steps.javascript.outputs.body-path }}
+          TYPESCRIPT: ${{ steps.typescript.outputs.body-path }}
+          REACTJS: ${{ steps.reactjs.outputs.body-path }}
+          VUEJS: ${{ steps.vuejs.outputs.body-path }}
+          PERFECT_RUBY_ON_RAILS: ${{ steps.perfect-ruby-on-rails.outputs.body-path }}
         run: |
           {
-            cat <<'OVERVIEW'
-          ## 1. Overview
-
-          This pull request was created automatically by the Daily Dependencies Update - JavaScript workflow.
-          It updates pnpm itself (pinning the new version to the packageManager field of each package.json), updates every pnpm package dependency to the latest version allowed by each package.json, regenerates each pnpm-lock.yaml, and mirrors the new pnpm version to the Environment section of every README.md and to the description field of every package.json:
-
-          ~~~console
-          corepack use pnpm@latest
-          pnpm approve-builds
-          pnpm update
-          ~~~
-
-          ## 2. Key Changes & Differences
-          OVERVIEW
-            for app in javascript typescript reactjs vuejs ruby-on-rails/perfect-ruby-on-rails; do
-              echo
-              echo "### $app"
-              echo
-              bash .github/scripts/dependency_report.sh pnpm "$app/pnpm-lock.yaml" "$app/package.json" Packages
-            done
-            cat <<SUMMARY
-
-          ## 3. Summary
-
-          The pnpm version pinned in each package.json and all pnpm package dependencies in javascript, typescript, reactjs, vuejs, and ruby-on-rails/perfect-ruby-on-rails are now up to date.
-          Please make sure that all CI workflows pass before merging this pull request.
-
-          ## 4. References
-
-          - [Daily Dependencies Update - JavaScript workflow run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
-          - [pnpm update documentation](https://pnpm.io/cli/update)
-          - [npm](https://www.npmjs.com/)
-          SUMMARY
+            printf '# %s\n\n' javascript
+            cat "$JAVASCRIPT"
+            echo
+            printf '# %s\n\n' typescript
+            cat "$TYPESCRIPT"
+            echo
+            printf '# %s\n\n' reactjs
+            cat "$REACTJS"
+            echo
+            printf '# %s\n\n' vuejs
+            cat "$VUEJS"
+            echo
+            printf '# %s\n\n' ruby-on-rails/perfect-ruby-on-rails
+            cat "$PERFECT_RUBY_ON_RAILS"
           } > "$BODY_PATH"
       - name: Compute Timestamp
         run: echo "TIMESTAMP=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" >> "$GITHUB_ENV"
@@ -109,10 +93,10 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           sign-commits: true
-          branch: ${{ github.repository_owner }}/daily/update-pnpm-package-dependencies
+          branch: ${{ github.repository_owner }}/daily/javascript/update-npm-package-dependencies
           delete-branch: true
-          commit-message: "[Daily][JavaScript] Update pnpm Package Dependencies at ${{ env.TIMESTAMP }}"
-          title: "[Daily][JavaScript] Update pnpm Package Dependencies"
+          commit-message: "[Daily][JavaScript] Update npm Package Dependencies at ${{ env.TIMESTAMP }}"
+          title: "[Daily][JavaScript] Update npm Package Dependencies"
           body-path: ${{ runner.temp }}/pr_body.md
           reviewers: ${{ github.repository_owner }}
           assignees: ${{ github.repository_owner }}
