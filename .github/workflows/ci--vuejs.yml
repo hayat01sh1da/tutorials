@@ -8,6 +8,7 @@ on:
     branches:
       - master
     paths:
+      - .github/actions/setup-nodejs/action.yml
       - .github/workflows/ci--vuejs.yml
       - .node-version
       - vuejs/babel.config.json
@@ -18,6 +19,7 @@ on:
       - vuejs/**/*.js
   pull_request:
     paths:
+      - .github/actions/setup-nodejs/action.yml
       - .github/workflows/ci--vuejs.yml
       - .node-version
       - vuejs/babel.config.json
@@ -44,6 +46,7 @@ jobs:
         with:
           filters: |
             vuejs:
+              - .github/actions/setup-nodejs/action.yml
               - .github/workflows/ci--vuejs.yml
               - .node-version
               - vuejs/babel.config.json

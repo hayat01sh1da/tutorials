@@ -1,8 +1,8 @@
 # This workflow bumps the Node.js runtime every day to the latest stable release, new series included,
 # that actions/setup-node can install, and opens a pull request when a newer release is
 # available. The version files and every documented copy of the version move
-# together (see .github/scripts/runtime_update.sh).
-# Library dependencies are updated separately by Daily Dependencies Update - JavaScript.
+# together (see https://github.com/hayat01sh1da/runtime-and-dependency-bump-action).
+# Package dependencies are updated separately by Daily Dependencies Update - JavaScript.
 
 name: Daily Runtime Update - JavaScript
 
@@ -17,25 +17,18 @@ permissions:
   pull-requests: write
 
 jobs:
-  update_node_runtime:
+  update_nodejs_runtime:
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Bump Node.js Version
-        id: bump
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/runtime_update.sh node "JavaScript" "${{ runner.temp }}/pr_body.md"
-      - name: Create Pull Request
-        if: ${{ steps.bump.outputs.changed == 'true' }}
-        uses: peter-evans/create-pull-request@v8
+      - uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
-          sign-commits: true
-          branch: ${{ github.repository_owner }}/daily/javascript/update-node-version
-          delete-branch: true
-          commit-message: "[Daily][JavaScript] Bump Node.js from ${{ steps.bump.outputs.old }} to ${{ steps.bump.outputs.new }}"
-          title: "[Daily][JavaScript] Bump Node.js from ${{ steps.bump.outputs.old }} to ${{ steps.bump.outputs.new }}"
-          body-path: ${{ runner.temp }}/pr_body.md
+          language: nodejs
+          command: runtime
+          label: JavaScript
+          pull-request: 'true'
+          branch: ${{ github.repository_owner }}/daily/javascript/update-nodejs-version
+          title-prefix: "[Daily][JavaScript] "
           reviewers: ${{ github.repository_owner }}
           assignees: ${{ github.repository_owner }}
