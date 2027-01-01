@@ -18,13 +18,13 @@ gem 'bcrypt', '~> 3.1.22'
 gem 'mysql2', '~> 0.5.7'
 
 # Reduces boot times through caching; required in config/boot.rb
-gem 'bootsnap', '~> 1.27.1', require: false
+gem 'bootsnap', '~> 1.27.2', require: false
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
 # gem 'rack-cors'
 
 # JSON web tokens
-gem 'jwt', '~> 3.6.0'
+gem 'jwt', '~> 3.6.1'
 
 # Active model serializers
 gem 'active_model_serializers', '~> 0.10.16'
@@ -64,7 +64,7 @@ group :development do
   gem 'rubocop-factory_bot', '~> 2.28.0', require: false
   gem 'rubocop-performance', '~> 1.27.0', require: false
   gem 'rubocop-rails', '~> 2.38.0', require: false
-  gem 'rubocop-rspec', '~> 3.11.0', require: false
+  gem 'rubocop-rspec', '~> 3.12.0', require: false
   gem 'rubocop-rspec_rails', '~> 2.34.0', require: false
   # Typechecking
   gem 'rbs-inline', '~> 0.14.0', require: false
