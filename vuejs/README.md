@@ -3,7 +3,7 @@
 - WSL (Ubuntu 25.10)
 - Node v26.15.1
 - pnpm 12.31.0
-- Vue 3.5.41
+- Vue 3.5.48
 
 ## 2. Reference
 
